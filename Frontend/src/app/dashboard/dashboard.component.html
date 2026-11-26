@@ -1,0 +1,144 @@
+<div class="dashboard-container">
+  <h2>Dashboard</h2>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <h3>Active Vehicles</h3>
+      <div class="big-number">{{ getOnlineCount() }} / {{ vehicles.length }}</div>
+    </div>
+    <div class="stat-card">
+      <h3>System Status</h3>
+      <div class="status-ok">Operational</div>
+    </div>
+  </div>
+
+  <div class="charts-row">
+    
+    <div class="chart-card">
+      <h3>Factory Production</h3>
+      <div class="chart-container">
+        <canvas baseChart
+          [type]="'line'"
+          [data]="factoryChartData"
+          [options]="factoryChartOptions">
+        </canvas>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-header">
+        <h3>Warehouse Status</h3>
+        <div class="mini-legend">
+          <span class="legend-dot green"></span> Online
+          <span class="legend-dot red"></span> Offline
+        </div>
+      </div>
+      
+      <div class="chart-container">
+        <canvas baseChart
+          [type]="'bar'"
+          [data]="warehouseChartData"
+          [options]="warehouseChartOptions">
+        </canvas>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="main-grid">
+    <div class="map-section" style="position: relative;">
+        <h3>Vehicle Fleet Map</h3>
+        <div class="map-legend">
+            <div class="legend-item"><span class="dot online"></span> Moving</div>
+            <div class="legend-item"><span class="dot offline"></span> Stopped</div>
+        </div>
+        <div id="dashboardMap"></div>
+    </div>
+
+    <div class="list-section">
+        <h3>Vehicle Status</h3>
+        <table class="status-table">
+            <thead>
+                <tr><th>Vehicle</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let v of vehicles">
+                    <td>
+                        <strong>{{ v.model.make.name }} {{ v.model.name }}</strong><br>
+                        <small>{{ v.licensePlate }}</small>
+                    </td>
+                    <td>
+                        <span class="status-text" [class.online]="v.isOnline" [class.offline]="!v.isOnline">
+                            {{ v.isOnline ? 'Online' : 'Offline' }}
+                        </span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+  </div>
+</div>
+
+
+<div class="modal-overlay" *ngIf="showPasswordModal">
+    <div class="modal">
+        <h2>Change your password</h2>
+        <form [formGroup]="passwordForm" (ngSubmit)="changePassword()">
+            <div class="password-wrap">
+                <label for="newPassword">New password</label>
+
+                <div class="password-field">
+                    <input [type]="passwordFieldType"
+                            id="newPassword"
+                            formControlName="newPassword"
+                            required>
+                    <button type="button"
+                            class="toggle"
+                            (click)="togglePasswordVisibility()">
+                        {{ isPasswordVisible ? 'Hide' : 'Show'}}
+                    </button>
+                </div>
+                <small class="validation-error"
+                       *ngIf="
+                        passwordForm.get('newPassword')?.hasError('minlength') &&
+                        passwordForm.get('newPassword')?.touched
+                    ">
+                    Password must be at least 8 characters long.
+                </small>
+            </div>
+
+            <div class="password-wrap">
+                <label for="confirmPassword">Confirm password</label>
+
+                <div class="password-field">
+                    <input [type]="passwordFieldType"
+                           id="confirmPassword"
+                           formControlName="confirmPassword"
+                           required
+                            (focus)="onConfirmFocus()">
+                    <button type="button"
+                            class="toggle"
+                            (click)="togglePasswordVisibility()">
+                        {{ isPasswordVisible ? 'Hide' : 'Show'}}
+                    </button>
+                </div>
+                <small class="validation-error"
+                       *ngIf="
+                        passwordForm.hasError('passwordMismatch') &&
+                        (passwordForm.get('confirmPassword')?.dirty ||
+                        passwordForm.get('confirmPassword')?.touched)
+                    ">
+                    Password do not match!
+                </small>
+            </div>
+
+            <button class="vw-btn"
+                    type="submit"
+                    [disabled]="passwordForm.invalid">
+                Change password
+            </button>
+
+        </form>
+    </div>
+</div>

@@ -1,0 +1,25 @@
+TRUNCATE TABLE vehicles CASCADE;
+TRUNCATE TABLE vehicle_models CASCADE;
+TRUNCATE TABLE vehicle_makes CASCADE;
+TRUNCATE TABLE locations CASCADE;
+
+COPY locations (id, city, country, latitude, longitude)
+FROM 'D:\nvt-projekat-22\nwt-2025-team-22\Data\data_bulk\locations_pg.csv'
+WITH (FORMAT csv, DELIMITER ',');
+
+COPY vehicle_makes (id, name)
+FROM 'D:\nvt-projekat-22\nwt-2025-team-22\Data\data_bulk\makes_pg.csv'
+WITH (FORMAT csv, DELIMITER ',');
+
+COPY vehicle_models (id, name, make_id)
+FROM 'D:\nvt-projekat-22\nwt-2025-team-22\Data\data_bulk\models_pg.csv'
+WITH (FORMAT csv, DELIMITER ',');
+
+COPY vehicles (id, version, license_plate, model_id, max_weight, current_latitude, current_longitude, last_heartbeat, vehicle_status, is_online, status_note)
+FROM 'D:\nvt-projekat-22\nwt-2025-team-22\Data\data_bulk\vehicles_pg.csv'
+WITH (FORMAT csv, DELIMITER ',', NULL '');
+
+SELECT setval('locations_id_seq', (SELECT MAX(id) FROM locations));
+SELECT setval('vehicle_makes_id_seq', (SELECT MAX(id) FROM vehicle_makes));
+SELECT setval('vehicle_models_id_seq', (SELECT MAX(id) FROM vehicle_models));
+SELECT setval('vehicles_id_seq', (SELECT MAX(id) FROM vehicles));

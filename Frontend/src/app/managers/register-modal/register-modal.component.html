@@ -1,0 +1,13 @@
+<div class="modal-backdrop" (click)="onClose()"></div>
+<div class="modal">
+    <div class="modal-header">
+        <h3>Register new manager</h3>
+        <button class="close-btn" (click)="onClose()">X</button>
+    </div>
+    <div class="modal-body">
+        <app-registration-form
+                (success)="onClose()"
+                (error)="alert($event)">
+        </app-registration-form>
+    </div>
+</div>

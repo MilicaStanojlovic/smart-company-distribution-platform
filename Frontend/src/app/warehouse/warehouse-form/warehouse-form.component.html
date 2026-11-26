@@ -1,0 +1,132 @@
+<!-- warehouse-form.component.html -->
+<div class="registration-wrapper">
+  <div class="vw-card">
+
+    <div class="card-header">
+      <h2>{{ isEdit ? 'Edit Warehouse' : 'Warehouse Registration' }}</h2>
+      <p>Manage storage locations in the Volkswagen logistics network</p>
+    </div>
+
+    <div class="card-body">
+      <form #f="ngForm" (ngSubmit)="onSubmit()">
+
+        <div class="form-grid">
+          <div class="left-column">
+
+            <div class="form-group">
+              <label>Warehouse Name</label>
+              <input
+                type="text"
+                [(ngModel)]="name"
+                name="name"
+                required
+                minlength="3"
+                placeholder="e.g. Central Warehouse Berlin"
+                #nameField="ngModel">
+              <div *ngIf="nameField.invalid && (nameField.dirty || nameField.touched || submitted)" class="validation-error">
+                <small *ngIf="nameField.errors?.['required']">Name is required.</small>
+                <small *ngIf="nameField.errors?.['minlength']">Name must be at least 3 characters.</small>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Location (City)</label>
+              <select
+                [(ngModel)]="selectedLocationId"
+                name="location"
+                (change)="onLocationChange()"
+                required
+                #locationField="ngModel">
+                <option [ngValue]="null" disabled>Select a location...</option>
+                <option *ngFor="let loc of locations" [ngValue]="loc.id">
+                  {{ loc.country }} - {{ loc.city }}
+                </option>
+              </select>
+              <div *ngIf="locationField.invalid && (locationField.dirty || locationField.touched || submitted)" class="validation-error">
+                <small>Location is required.</small>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Street and Number</label>
+              <input
+                type="text"
+                [(ngModel)]="address"
+                name="address"
+                required
+                minlength="5"
+                placeholder="Warehouse Street 12"
+                #addressField="ngModel">
+              <div *ngIf="addressField.invalid && (addressField.dirty || addressField.touched || submitted)" class="validation-error">
+                <small *ngIf="addressField.errors?.['required']">Address is required.</small>
+                <small *ngIf="addressField.errors?.['minlength']">Address seems too short.</small>
+              </div>
+            </div>
+
+            <div class="form-group file-group">
+              <label>Warehouse Images</label>
+              <input
+                type="file"
+                (change)="onImagesSelected($event)"
+                multiple
+                accept="image/*"
+                class="file-input">
+              <div class="selected-files-list" *ngIf="selectedImages.length > 0">
+                <p>Selected images:</p>
+                <ul>
+                  <li *ngFor="let file of selectedImages; let i = index">
+                    <i class="fas fa-image"></i> {{ file.name }}
+                    <span class="remove-file" (click)="removeImage(i)" title="Remove">×</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Warehouse Sectors</label>
+              <div class="selected-files-list">
+                <ul>
+                  <li *ngFor="let s of sectors; let i = index" class="sector-row" [hidden]="s.toDelete">
+                  <!-- <li *ngFor="let s of sectors; let i = index" class="sector-row"> -->
+                    <input
+                      type="text"
+                      [(ngModel)]="s.name"
+                      name="sectorName{{i}}"
+                      placeholder="Sector name (e.g. Cold Storage)">
+                    <input
+                      type="text"
+                      [(ngModel)]="s.description"
+                      name="sectorDesc{{i}}"
+                      placeholder="Description">
+                    <span class="remove-file" (click)="removeSector(i)" title="Remove">×</span>
+                  </li>
+                </ul>
+
+                <div class="sector-actions">
+                  <button type="button" class="vw-btn-secondary" (click)="addSector()">+ Add Sector</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="right-column">
+            <label>Select exact warehouse location on map:</label>
+            <div id="warehouseMap"></div>
+            <div class="coordinates-info" *ngIf="selectedLocationId">
+              <small>Selected Location ID: {{ selectedLocationId }}</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="vw-btn-secondary" (click)="goBack()">Back</button>
+          <button type="submit" class="vw-btn vw-btn-primary">
+            {{ isEdit ? 'Save Changes' : 'Submit Warehouse' }}
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

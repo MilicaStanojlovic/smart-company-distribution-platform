@@ -1,0 +1,172 @@
+<!-- <div class="container">
+
+  <div class="header">
+    <h2>My Orders</h2>
+  </div>
+
+  
+  <div class="search-bar">
+    <input
+      type="text"
+      placeholder="Search by company or product..."
+      [(ngModel)]="search"
+      (keyup.enter)="loadOrders()"
+    />
+    <button class="vw-btn" (click)="loadOrders()">
+      Search
+    </button>
+  </div>
+
+  
+  <div class="cards-grid">
+    <div class="company-card"
+         *ngFor="let order of orders">
+
+      <div class="card-content">
+
+        <h3>Order #{{order.id}}</h3>
+
+        <div class="info-row">
+          <i class="pi pi-building"></i>
+          {{order.companyName}}
+        </div>
+
+        <div class="info-row">
+          <i class="pi pi-calendar"></i>
+          {{order.orderDate | date:'medium'}}
+        </div>
+
+        <div class="info-row">
+          <i class="pi pi-box"></i>
+          Bought items:
+        </div>
+
+        <div *ngFor="let item of order.items"
+            style="margin-left:26px; font-size:14px; color:#555">
+
+        {{item.productName}} <br>
+        — {{item.quantity}} pcs <br>
+        — {{item.price}} € <br><br>
+        
+        <div class="info-row">
+          <i class="pi pi-money-bill"></i>
+          Total : {{order.totalAmount}} €
+        </div>
+
+      </div>
+    </div>
+
+    <div class="empty-state" *ngIf="orders.length === 0">
+      <i class="pi pi-inbox"></i>
+      <p>No orders found</p>
+    </div>
+
+  </div>
+  </div>
+ 
+  <div class="pagination">
+
+    <button
+      (click)="prevPage()"
+      [disabled]="page===0">
+      Previous
+    </button>
+
+    <span>
+      Page {{page+1}} / {{totalPages}}
+    </span>
+
+    <button
+      (click)="nextPage()"
+      [disabled]="page+1>=totalPages">
+      Next
+    </button>
+
+  </div>
+ -->
+<div class="container">
+  <div class="header">
+    <h2><i class="pi pi-history"></i> My Orders</h2>
+  </div>
+
+  <!-- <div class="search-bar">
+    <div class="input-wrapper">
+      <i class="pi pi-search"></i>
+      <input
+        type="text"
+        placeholder="Search by order ID, company or product..."
+        [(ngModel)]="search"
+        (keyup.enter)="loadOrders()"
+      />
+    </div>
+    <button class="vw-btn" (click)="loadOrders()">
+      Search
+    </button>
+  </div> -->
+
+  <div class="cards-grid">
+    <div class="company-card" *ngFor="let order of orders">
+      
+      <div class="card-header">
+        <span class="order-id">Order #{{order.id}}</span>
+        <span class="order-status">Processed</span>
+      </div>
+
+      <div class="card-content">
+        <div class="info-row main-info">
+          <i class="pi pi-building"></i>
+          <span>{{order.companyName}}</span>
+        </div>
+
+        <div class="info-row">
+          <i class="pi pi-calendar"></i>
+          <span>{{order.orderDate | date:'mediumDate'}} <small>{{order.orderDate | date:'shortTime'}}</small></span>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="items-header">
+          <i class="pi pi-shopping-cart"></i> Bought Items:
+        </div>
+        
+        <div class="order-items-list">
+          <div class="product-item" *ngFor="let item of order.items">
+            <div class="product-details">
+              <span class="product-name">{{item.productName}}</span>
+              <span class="product-qty">{{item.quantity}} x {{item.price}} €</span>
+            </div>
+            <div class="product-total">
+              {{(item.quantity * item.price).toFixed(2)}} €
+            </div>
+          </div>
+        </div>
+
+        <div class="total-section">
+          <span class="total-label">Total Amount</span>
+          <span class="total-value">{{order.totalAmount}} €</span>
+        </div>
+      </div>
+
+      <div class="card-actions">
+        <button class="details-link">
+          <i class="pi pi-file-pdf"></i> Download Invoice
+        </button>
+      </div>
+    </div>
+
+    <div class="empty-state" *ngIf="orders.length === 0">
+      <i class="pi pi-inbox"></i>
+      <p>No orders found in your history.</p>
+    </div>
+  </div>
+
+  <div class="pagination">
+    <button (click)="prevPage()" [disabled]="page===0">
+      <i class="pi pi-chevron-left"></i> Previous
+    </button>
+    <span>Page <strong>{{page+1}}</strong> of {{totalPages}}</span>
+    <button (click)="nextPage()" [disabled]="page+1>=totalPages">
+      Next <i class="pi pi-chevron-right"></i>
+    </button>
+  </div>
+</div>

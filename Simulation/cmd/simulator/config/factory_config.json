@@ -1,0 +1,25 @@
+{
+  "factories": [
+    {
+      "id": 1,
+      "products": [
+        { "ProductId": 1, "MinQuantity": 100, "MaxQuantity": 300 },
+        { "ProductId": 2, "MinQuantity": 50, "MaxQuantity": 200 },
+        { "ProductId": 3, "MinQuantity": 200, "MaxQuantity": 400 }
+      ]
+    },
+    {
+      "id": 2,
+      "products": [
+        { "ProductId": 4, "MinQuantity": 500, "MaxQuantity": 1000 },
+        { "ProductId": 5, "MinQuantity": 700, "MaxQuantity": 1000 }
+      ]
+    },
+    {
+      "id": 3,
+      "products": [
+        {"ProductId":  1, "MinQuantity": 100, "MaxQuantity":  300}
+      ]
+    }
+  ]
+}

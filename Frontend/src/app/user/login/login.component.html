@@ -1,0 +1,58 @@
+<div class="auth-page">
+  <div class="auth-left">
+    <div class="brand">
+      <img src="images/logo.png" alt="Logo" class="logo-img" />
+
+      <div class="title">Smart Factory<br/>Management Platform</div>
+    </div>
+  </div>
+
+  <div class="auth-right">
+    <div class="card">
+      <h2>Welcome Back</h2>
+
+      <form [formGroup]="loginForm" (ngSubmit)="login()" class="form-grid">
+        <div>
+            <label>Email address</label>
+            <input type="email" formControlName="email" placeholder="email@example.com" />
+            <p class="error"
+     *ngIf="loginForm.controls.email.touched && loginForm.controls.email.invalid">
+    Please enter a valid email address.
+  </p>
+        </div>
+
+        <div class="password-wrap">
+            <label>Password</label>
+
+            <div class="password-field">
+                <input
+                [type]="passwordFieldType"
+                formControlName="password"
+                placeholder="Password"
+                />
+                <button
+                type="button"
+                class="toggle"
+                (click)="togglePasswordVisibility()">
+                {{ isPasswordVisible ? 'Hide' : 'Show' }}
+                </button>
+            </div>
+            <p class="error"
+                *ngIf="loginForm.controls.password.touched && loginForm.controls.password.invalid">
+                Password is required.
+            </p>
+        </div>
+
+        <!-- Backend error -->
+<p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+
+        <button class="primary" type="submit">Login</button>
+
+        <div class="links center">
+            <span>Don’t have an account? <a routerLink="/register">Sign up</a></span>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,92 @@
+<div class="details-wrapper">
+  <div class="header-section">
+    <div class="title-group">
+      <h2>Create New Order</h2>
+      <span class="plate-badge-large">Customer #{{customerId}}</span>
+    </div>
+  </div>
+
+  <div class="order-grid">
+    <div class="products-section">
+      <div class="info-card">
+        <h3>Product Catalog</h3>
+        
+        <div class="search-bar">
+          <input type="text" [(ngModel)]="searchQuery" (input)="onSearch()" placeholder="Search products by name or category...">
+          <i class="fas fa-search"></i>
+        </div>
+
+        <div class="product-list">
+          <div class="product-item" *ngFor="let product of filteredProducts">
+            <div class="product-img">
+              <img [src]="product.imageUrl || 'assets/no-img.png'" alt="Product">
+            </div>
+            <div class="product-info">
+              <span class="category-tag">{{product.category}}</span>
+              <h4>{{product.name}}</h4>
+              <p class="stock-info">Available: <b>{{product.totalStock}} units</b></p>
+              <p class="price">{{product.price | currency:'EUR'}}</p>
+            </div>
+            <div class="product-actions">
+              <input type="number" #qtyInput value="1" min="1" [max]="product.totalStock">
+              <button class="vw-btn-secondary" (click)="addToCart(product, +qtyInput.value)">
+                Add
+              </button>
+            </div>
+          </div>
+        </div>
+        <!--  ovdee -->
+        <div class="pagination-controls" *ngIf="totalElements > pageSize">
+          <button class="vw-btn-secondary small" [disabled]="currentPage === 0" (click)="changePage(currentPage - 1)">
+            Previous
+          </button>
+          <span class="page-info">Page {{currentPage + 1}} of {{Math.ceil(totalElements/pageSize)}}</span>
+          <button class="vw-btn-secondary small" [disabled]="(currentPage + 1) * pageSize >= totalElements" (click)="changePage(currentPage + 1)">
+            Next
+          </button>
+        </div>
+      </div>
+    </div>
+     
+
+    <div class="summary-section">
+      <div class="info-card mb-20">
+        <h3>Delivery Details</h3>
+        <div class="info-row">
+          <label class="vw-label">Ship to Company</label> <select [(ngModel)]="selectedCompanyId" class="vw-select">
+            <option [ngValue]="null">-- Select Destination Company --</option>
+            <option *ngFor="let company of companies" [ngValue]="company.id">
+              {{company.name}} ({{company.city}})
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>Order Summary</h3>
+        <div class="cart-items">
+          <div class="cart-item" *ngFor="let item of cart">
+            <span>{{item.name}} (x{{item.quantity}})</span>
+            <b>{{item.price * item.quantity | currency:'EUR'}}</b>
+            <button class="remove-btn" (click)="removeFromCart(item)">×</button>
+          </div>
+          <div *ngIf="cart.length === 0" class="no-data">Your cart is empty.</div>
+        </div>
+
+        <div class="total-row">
+          <span>Total Amount</span>
+          <span class="total-price">{{totalPrice | currency:'EUR'}}</span>
+        </div>
+
+        <div class="action-row">
+          <button class="vw-btn" [disabled]="cart.length === 0 || !selectedCompanyId" (click)="placeOrder()">
+            Place Order & Send Invoice
+          </button>
+        </div>
+        <small class="disclaimer">
+          * Successful orders will generate a PDF invoice sent to your email.
+        </small>
+      </div>
+    </div>
+  </div>
+</div>

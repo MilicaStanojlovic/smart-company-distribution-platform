@@ -1,0 +1,47 @@
+-- Potpuno brisanje svih podataka iz ovih tabela
+TRUNCATE TABLE warehouse_sectors CASCADE;
+TRUNCATE TABLE warehouses CASCADE;
+TRUNCATE TABLE companies CASCADE;
+
+-- Brisanje svih uloga pre brisanja persons
+DELETE FROM managers WHERE id >= 10; 
+DELETE FROM customers WHERE id >= 10;
+DELETE FROM app_user WHERE id >= 10;
+
+-- Sada bezbedno možemo obrisati persons i accounts
+DELETE FROM persons WHERE id >= 10;
+DELETE FROM user_accounts WHERE id >= 10;
+
+-- 1. Uvoz Korisnika
+COPY user_accounts (id, email, password, status, role, activated, password_changed)
+FROM 'D:\nvt-projekat-22\nwt-2025-team-22\Data\data_bulk\user_accounts_pg.csv' WITH (FORMAT csv);
+
+COPY persons (id, first_name, last_name, profile_image, account_id)
+FROM 'D:\nvt-projekat-22\nwt-2025-team-22\Data\data_bulk\persons_pg.csv' WITH (FORMAT csv);
+
+COPY app_user (id)
+FROM 'D:\nvt-projekat-22\nwt-2025-team-22\Data\data_bulk\app_users_pg.csv' WITH (FORMAT csv);
+
+COPY customers (id)
+FROM 'D:\nvt-projekat-22\nwt-2025-team-22\Data\data_bulk\customers_pg.csv' WITH (FORMAT csv);
+
+
+-- 2. Uvoz 2 Miliona Firmi
+COPY companies (id, owner_id, name, address, city, country, status, rejection_reason, created_at, version)
+FROM 'D:\nvt-projekat-22\nwt-2025-team-22\Data\data_bulk\companies_pg.csv' WITH (FORMAT csv, NULL '');
+
+
+-- 3. Uvoz Magacina i Sektora
+COPY warehouses (id, name, address, location_id, is_online, last_heartbeat, version)
+FROM 'D:\nvt-projekat-22\nwt-2025-team-22\Data\data_bulk\warehouses_pg.csv' WITH (FORMAT csv, NULL '');
+
+COPY warehouse_sectors (id, name, description, warehouse_id, last_temperature, last_measured_at)
+FROM 'D:\nvt-projekat-22\nwt-2025-team-22\Data\data_bulk\warehouse_sectors_pg.csv' WITH (FORMAT csv, NULL '');
+
+
+-- 4. Reset sekvenci (da bi mogla normalno da dodaješ nove zapise preko aplikacije)
+SELECT setval('user_accounts_id_seq', (SELECT MAX(id) FROM user_accounts));
+SELECT setval('persons_id_seq', (SELECT MAX(id) FROM persons));
+SELECT setval('companies_id_seq', (SELECT MAX(id) FROM companies));
+SELECT setval('warehouses_id_seq', (SELECT MAX(id) FROM warehouses));
+SELECT setval('warehouse_sectors_id_seq', (SELECT MAX(id) FROM warehouse_sectors));

@@ -1,0 +1,103 @@
+<div class="add-vehicle-wrapper">
+  <div class="vw-card">
+
+    <div class="card-header">
+      <h2>{{ isEditMode ? 'Edit Vehicle' : 'Add New Vehicle' }}</h2>
+      <p>{{ isEditMode ? 'Update vehicle details' : 'Register a new delivery vehicle to your fleet' }}</p>
+    </div>
+
+    <div class="card-body">
+      <form (ngSubmit)="onSubmit()" #f="ngForm">
+
+        <div class="form-grid">
+          
+          <div class="form-group">
+            <label>Make (Brand)</label>
+            <select 
+              [(ngModel)]="selectedMakeId" 
+              name="make" 
+              (change)="onMakeSelect()" 
+              required
+              class="form-control"
+              [disabled]="isEditMode" 
+            >
+              <option [ngValue]="null" disabled>Select Make...</option>
+              <option *ngFor="let make of makes" [value]="make.id">{{ make.name }}</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Model</label>
+            <select 
+              [(ngModel)]="selectedModelId" 
+              name="model" 
+              [disabled]="!selectedMakeId || isEditMode" 
+              required
+              class="form-control"
+            >
+              <option [ngValue]="null" disabled>Select Model...</option>
+              <option *ngFor="let model of models" [value]="model.id">{{ model.name }}</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>License Plate</label>
+            <input 
+              type="text" 
+              [(ngModel)]="licensePlate" 
+              name="plate" 
+              placeholder="e.g. WOB-AB-123" 
+              required
+              class="form-control"
+            >
+          </div>
+
+          <div class="form-group">
+            <label>Max Weight (kg)</label>
+            <input 
+              type="number" 
+              [(ngModel)]="maxWeight" 
+              name="weight" 
+              placeholder="e.g. 3500" 
+              required
+              class="form-control"
+            >
+          </div>
+
+          <div class="form-group full-width">
+            <label>Vehicle Images</label>
+            <div class="file-upload-box">
+              <input 
+                type="file" 
+                multiple 
+                (change)="onFileSelect($event)" 
+                accept="image/*"
+                id="fileInput"
+              >
+              <div class="file-hint">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <span>Click to upload new images</span>
+              </div>
+            </div>
+
+            <div class="image-preview-container" *ngIf="imagePreviews.length > 0">
+              <div class="preview-card" *ngFor="let img of imagePreviews; let i = index">
+                <img [src]="img" alt="Preview">
+                <button type="button" class="remove-btn" (click)="removeImage(i)">×</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="vw-btn-secondary" routerLink="/vehicles">Cancel</button>
+          <button type="submit" class="vw-btn" [disabled]="!f.valid">
+            {{ isEditMode ? 'Update Vehicle' : 'Create Vehicle' }}
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+/* You can add global styles to this file, and also import other style files */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  font-family: Inter, Roboto, Arial, sans-serif;
+  background: var(--bg-color);
+}
+:root {
+  --vw-primary: #001E50;
+  --vw-accent: #00B0F0;
+  --bg-color: #F5F6F8;
+  --surface: #FFFFFF;
+  --text-main: #333333;
+}
+
+
+.snackbar-custom {
+  background-color: var(--vw-primary);
+  color: white;
+  font-weight: 500;
+  border-radius: 4px;
+}

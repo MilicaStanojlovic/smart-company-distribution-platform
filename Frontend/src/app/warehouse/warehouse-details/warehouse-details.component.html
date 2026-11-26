@@ -1,0 +1,153 @@
+<div class="details-wrapper" *ngIf="warehouse">
+  <div class="header-section">
+    <button class="back-btn" (click)="goBack()">← Back to Warehouses</button>
+    <div class="title-group">
+      <h2>{{ warehouse.name }}</h2>
+      <span class="plate-badge-large">#{{ warehouse.id }}</span>
+    </div>
+  </div>
+
+  <div class="top-grid">
+    <div class="info-card">
+      <h3>Warehouse Information</h3>
+      <div class="info-row">
+        <label>Address</label>
+        <span>{{ warehouse.address }}</span>
+      </div>
+      <div class="info-row">
+        <label>Location</label>
+        <span class="value-highlight">{{ warehouse.city }}, {{ warehouse.country }}</span>
+      </div>
+      <div class="info-row">
+        <label>Status</label>
+        <div class="connection-status">
+          <span class="dot" [class.online]="warehouse.isOnline"></span>
+          {{ warehouse.isOnline ? 'Online' : 'Offline' }}
+        </div>
+      </div>
+      <div class="action-row">
+        <button class="vw-btn" (click)="editWarehouse()">Edit Warehouse</button>
+      </div>
+    </div>
+
+    <div class="image-gallery-card">
+        <h3>Gallery ({{ imageUrls.length }})</h3>
+        <div class="carousel-container">
+          <div class="carousel" *ngIf="imageUrls.length > 0">
+            <img [src]="imageUrls[0]" alt="Warehouse Image" />
+          </div>
+          <div *ngIf="imageUrls.length === 0" class="no-images">
+            <p>No images available.</p>
+          </div>
+        </div>
+    </div>
+  </div>
+
+  <div class="bottom-grid">
+    <div class="chart-section">
+        <div class="chart-header">
+          <h3>Temperature History - {{ selectedSector?.name || 'Select Sector' }}</h3>
+          <div class="filters">
+            <button [class.active]="selectedPeriod === '7D'" (click)="loadTemperature('7D')">7D</button>
+            <button [class.active]="selectedPeriod === '1M'" (click)="loadTemperature('1M')">1M</button>
+            <button [class.active]="selectedPeriod === '3M'" (click)="loadTemperature('3M')">3M</button>
+            <button [class.active]="selectedPeriod === '6M'" (click)="loadTemperature('6M')">6M</button>
+            <button [class.active]="selectedPeriod === '1Y'" (click)="loadTemperature('1Y')">1Y</button>
+            <div class="custom-date">
+              <input type="date" [(ngModel)]="customFrom">
+              <input type="date" [(ngModel)]="customTo">
+              <button class="go-btn" (click)="loadTemperature('CUSTOM')">Go</button>
+            </div>
+          </div>
+        </div>
+        <div class="chart-wrapper">
+          <canvas baseChart
+            [data]="temperatureChartData"
+            [options]="temperatureChartOptions"
+            type="line">
+          </canvas>
+        </div>
+    </div>
+
+<div class="info-card">
+  <h3>Sectors Overview</h3>
+  <div class="sector-list">
+    <div class="sector-item" 
+         *ngFor="let sector of warehouse.sectors"
+         [class.active]="selectedSector?.id === sector.id"
+         (click)="selectSector(sector)">
+      
+      <div class="sector-info">
+        <strong>{{ sector.name }}</strong>
+        
+        <span class="temp-val" 
+              [style.color]="(sector.lastTemperature != null && sector.lastTemperature > 25) ? '#dc3545' : '#001E50'">
+          {{ sector.lastTemperature != null ? (sector.lastTemperature | number:'1.2-2') + '°C' : 'N/A' }}
+        </span>
+    </div>
+    </div>
+  </div>
+</div>
+  <!-- </div>
+  <div class="bottom-grid">
+  <div class="info-card">
+    <h3>Sectors Overview</h3>
+    <div class="sector-list">
+      <div class="sector-item" 
+           *ngFor="let sector of warehouse.sectors"
+           [class.active]="selectedSector?.id === sector.id"
+           (click)="selectSector(sector)">
+        <div class="sector-info">
+          <strong>{{ sector.name }}</strong>
+          <span class="temp-val" 
+              [style.color]="(sector.lastTemperature != null && sector.lastTemperature > 25) ? '#dc3545' : '#001E50'">
+          {{ sector.lastTemperature != null ? (sector.lastTemperature | number:'1.1-1') + '°C' : 'N/A' }}
+        </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-section" *ngIf="selectedSector">
+    <div class="chart-header">
+      <h3>History for {{ selectedSector.name }}</h3>
+      <div class="filters">
+        <button *ngFor="let p of ['7D','1M','3M','6M','1Y']" 
+                [class.active]="selectedPeriod === p" 
+                (click)="loadTemperature(p)">{{p}}</button>
+        <div class="custom-date">
+          <input type="date" [(ngModel)]="customFrom">
+          <input type="date" [(ngModel)]="customTo">
+          <button (click)="loadTemperature('CUSTOM')">Go</button>
+        </div>
+      </div>
+    </div>
+    <div class="chart-wrapper">
+      <canvas baseChart [data]="temperatureChartData" [options]="temperatureChartOptions" type="line"></canvas>
+    </div>
+  </div>
+</div> -->
+<!-- 
+  <div class="bottom-grid" *ngIf="selectedSector">
+    <div class="chart-section full-width">
+      <div class="chart-header">
+        <h3>Average temperature - {{ selectedSector.name }} </h3>
+        <div class="filters">
+          <button [class.active]="selectedPeriod === '7D'" (click)="loadTemperature('7D')">7D</button>
+          <button [class.active]="selectedPeriod === '1M'" (click)="loadTemperature('1M')">1M</button>
+          <button [class.active]="selectedPeriod === '3M'" (click)="loadTemperature('3M')">3M</button>
+          <button [class.active]="selectedPeriod === '6M'" (click)="loadTemperature('6M')">6M</button>
+          <button [class.active]="selectedPeriod === '1Y'" (click)="loadTemperature('1Y')">1Y</button>
+          <div class="custom-date">
+            <input type="date" [(ngModel)]="customFrom">
+            <input type="date" [(ngModel)]="customTo">
+            <button class="go-btn" (click)="loadTemperature('CUSTOM')">Kreni</button>
+          </div>
+        </div>
+      </div>
+      <div class="chart-wrapper">
+        <canvas baseChart [data]="temperatureChartData" [options]="temperatureChartOptions" type="line"></canvas>
+      </div>
+    </div>
+  </div>
+</div> -->

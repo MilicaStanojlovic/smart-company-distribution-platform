@@ -1,0 +1,233 @@
+<div class="factory-wrapper">
+    <div class="vw-card">
+
+        <div class="card-header">
+            <h2>
+                {{
+                    mode === 'create'
+                        ? 'Create factory'
+                        : mode === 'edit'
+                            ? 'Edit factory'
+                            : 'Factory details'
+                }}
+            </h2>
+            <p>
+                {{
+                    mode === 'create'
+                        ? 'Add a new factory to your company catalog'
+                        : mode === 'edit'
+                            ? 'Update factory details'
+                            : 'View factory details. Click Edit to make changes.'
+                }}
+            </p>
+        </div>
+
+        <div class="card-body">
+            <form #f="ngForm" (ngSubmit)="onSubmit(f)">
+
+                <div class="form-grid">
+                    <div class="left-column">
+
+                        <div class="form-group">
+                            <label>Factory name</label>
+                            <input
+                                    type="text"
+                                    [(ngModel)]="name"
+                                    name="name"
+                                    required
+                                    minlength="3"
+                                    placeholder="Factory Name"
+                                    #nameField="ngModel"
+                                    [readOnly]="mode === 'view'"
+                            >
+                            <div *ngIf="nameField.invalid && (nameField.dirty || nameField.touched || submitted)" class="validation-error">
+                                <small *ngIf="nameField.errors?.['required']">Factory name is required.</small>
+                                <small *ngIf="nameField.errors?.['minlength']">Name must be at least 3 characters long.</small>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Location (City)</label>
+                            <select
+                                    [(ngModel)]="selectedLocationId"
+                                    name="location"
+                                    (change)="onLocationChange()"
+                                    required
+                                    #locationField="ngModel"
+                                    [disabled]="mode === 'view'"
+                            >
+                                <option [ngValue]="null" disabled>Select a location...</option>
+                                <option *ngFor="let loc of locations" [ngValue]="loc.id">
+                                    {{ loc.country }} - {{ loc.city }}
+                                </option>
+                            </select>
+
+                            <div *ngIf="locationField.invalid && (locationField.dirty || locationField.touched || submitted)" class="validation-error">
+                                <small *ngIf="locationField.errors?.['required']">Location is required.</small>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Street and Number (Main HQ)</label>
+                            <input
+                                    type="text"
+                                    [(ngModel)]="address"
+                                    name="address"
+                                    required
+                                    minlength="5"
+                                    placeholder="Main Street 12"
+                                    #addressField="ngModel"
+                                    [readOnly]="mode === 'view'"
+                            >
+                            <div *ngIf="addressField.invalid && (addressField.dirty || addressField.touched || submitted)" class="validation-error">
+                                <small *ngIf="addressField.errors?.['required']">Address is required.</small>
+                                <small *ngIf="addressField.errors?.['minlength']">Address seems too short.</small>
+                            </div>
+                        </div>
+
+
+                        <div class="form-group full-width">
+                            <label>Factory Images</label>
+
+                            <div class="file-upload-box" *ngIf="mode !== 'view'">
+                                <input
+                                        type="file"
+                                        multiple
+                                        (change)="onFileSelect($event)"
+                                        accept="image/*"
+                                        id="fileInput"
+                                >
+                                <div class="file-hint">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <span>Click or drag & drop to upload images</span>
+                                </div>
+                            </div>
+
+                            <div class="image-preview-container" *ngIf="existingImages.length > 0">
+                                <div class="preview-card" *ngFor="let img of existingImages; let i = index">
+                                    <a [href]="img" target="_blank">
+                                        <img [src]="img" alt="Preview">
+                                    </a>
+                                    <button *ngIf="mode !== 'view'"
+                                            type="button"
+                                            class="remove-btn"
+                                            (click)="removeImage(i, true)">
+                                        ×
+                                    </button>
+                                </div>
+                            </div>
+
+
+                            <div class="image-preview-container" *ngIf="newImagePreviews.length > 0">
+                                <div class="preview-card" *ngFor="let img of newImagePreviews; let i = index">
+                                    <img [src]="img" alt="New image">
+                                    <button
+                                            *ngIf="mode !== 'view'"
+                                            type="button"
+                                            class="remove-btn"
+                                            (click)="removeImage(i, false)"
+                                    >
+                                        ×
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="validation-error" *ngIf="(existingImages.length + newImages.length) === 0">
+                                <small>At least one image is required.</small>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="right-column">
+                        <label>Select exact locations on the map:</label>
+                        <div id="map"></div>
+
+                        <div class="coordinates-info" *ngIf="selectedLocationId">
+                            <small>Selected city ID: {{ selectedLocationId }}</small>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="form-actions">
+                    <button type="button" class="vw-btn secondary" (click)="cancel()">
+                        {{ isReadonly ? 'Back' : 'Cancel' }}
+                    </button>
+                    <button
+                            *ngIf="mode !== 'view'"
+                            type="submit"
+                            class="vw-btn"
+                            [disabled]="!isFormCompletelyValid(f)"
+                            [ngClass]="{'active': isFormCompletelyValid(f)}"
+                    >
+                        {{ mode === 'create' ? 'Create factory' : 'Update factory' }}
+                    </button>
+
+                    <button
+                            *ngIf="mode === 'view'"
+                            type="button"
+                            class="vw-btn"
+                            (click)="openEdit()"
+                    >
+                        Edit
+                    </button>
+
+                </div>
+
+
+                <div class="production-section" *ngIf="mode === 'view'">
+                    <div class="section-divider">
+                        <span>Products manufactured in this factory</span>
+                    </div>
+
+                    <div class="production-layout" *ngIf="factoryId">
+
+                        <div class="products-list-panel">
+                            <app-products-overview
+                                    [embeddedMode]="true"
+                                    [filterFactoryId]="factoryId"
+                                    (productSelected)="selectProduct($event)">
+                            </app-products-overview>
+                        </div>
+
+
+                        <div class="analytics-panel" *ngIf="selectedProduct">
+                            <div class="analytics-header">
+                                <div class="header-left">
+                                    <h4>{{ selectedProduct.name }} Analytics</h4>
+                                    <div class="period-total-badge">
+                                        Total: <strong>{{ periodTotal | number }}</strong> units
+                                    </div>
+                                </div>
+
+                                <div class="range-selector">
+                                    <div *ngIf="timeRange === 'CUSTOM'" class="custom-dates">
+                                        <input type="date" [(ngModel)]="startDate" name="startDate">
+                                        <input type="date" [(ngModel)]="endDate" name="endDate">
+                                        <button type="button" class="apply-btn" (click)="onRangeChange()">
+                                            <i class="fas fa-check"></i>
+                                        </button>
+                                    </div>
+
+                                    <select [(ngModel)]="timeRange" name="timeRange" (change)="onRangeChange()">
+                                        <option value="7D">Last Week</option>
+                                        <option value="1M">Last Month</option>
+                                        <option value="3M">3 Months</option>
+                                        <option value="6M">6 Months</option>
+                                        <option value="1Y">1 Year</option>
+                                        <option value="CUSTOM">Custom Range</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="chart-container">
+                                <canvas id="productionChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

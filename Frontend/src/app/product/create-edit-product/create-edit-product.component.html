@@ -1,0 +1,256 @@
+<div class="product-creation-wrapper">
+    <div class="vw-card">
+
+        <div class="card-header">
+            <h2>
+                {{
+                    mode === 'create'
+                        ? 'Create product'
+                        : mode === 'edit'
+                            ? 'Edit product'
+                            : 'Product details'
+                }}
+            </h2>
+            <p>
+                {{
+                    mode === 'create'
+                        ? 'Add a new product to your company catalog'
+                        : mode === 'edit'
+                            ? 'Update product details'
+                            : 'View product details. Click Edit to make changes.'
+                }}
+            </p>
+
+
+        </div>
+
+        <div class="card-body">
+            <form #f="ngForm" (ngSubmit)="onSubmit(f)">
+
+                <div class="form-group">
+                    <label>Product name</label>
+                    <input
+                            type="text"
+                            name="name"
+                            [(ngModel)]="name"
+                            required
+                            minlength="3"
+                            placeholder="Enter product name"
+                            #nameField="ngModel"
+                            [readOnly]="isReadonly"
+                    >
+                    <div *ngIf="nameField.invalid && (nameField.dirty || nameField.touched)" class="validation-error">
+                        <small *ngIf="nameField.errors?.['required']">Product name is required.</small>
+                        <small *ngIf="nameField.errors?.['minlength']">Product name must be at least 3 characters.</small>
+                    </div>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea
+                            name="description"
+                            [(ngModel)]="description"
+                            [readOnly]="isReadonly"
+                            rows="4"
+                            placeholder="Product description"
+                    ></textarea>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Category</label>
+                    <select
+                            name="category"
+                            [(ngModel)]="selectedCategory"
+                            [disabled]="isReadonly"
+                            required
+                            #categoryField="ngModel"
+                    >
+                        <option [ngValue]="null" disabled selected>Select category</option>
+                        <option *ngFor="let c of categories" [ngValue]="c">{{ c }}</option>
+                    </select>
+                    <div *ngIf="categoryField.invalid && (categoryField.dirty || categoryField.touched)" class="validation-error">
+                        <small>Category is required.</small>
+                    </div>
+                </div>
+
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Price (€)</label>
+                        <input
+                                type="number"
+                                name="price"
+                                [(ngModel)]="price"
+                                [readOnly]="isReadonly"
+                                required
+                                min="0"
+                                #priceField="ngModel"
+                        >
+                        <div *ngIf="priceField.invalid && (priceField.dirty || priceField.touched)" class="validation-error">
+                            <small>Price must be a positive number.</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Weight (kg)</label>
+                        <input
+                                type="number"
+                                name="weight"
+                                [(ngModel)]="weight"
+                                [readOnly]="isReadonly"
+                                required
+                                min="0"
+                                #weightField="ngModel"
+                        />
+                        <div *ngIf="weightField.invalid && (weightField.dirty || weightField.touched)" class="validation-error">
+                            <small *ngIf="weightField.errors?.['required']">Weight is required.</small>
+                            <small *ngIf="weightField.errors?.['min']">Weight must be 0 or more.</small>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <div class="form-group file-group">
+                    <label>Product image</label>
+
+                    <div class="file-upload-box" *ngIf="mode !== 'view'">
+                        <input
+                                type="file"
+                                (change)="onImageSelected($event)"
+                                accept="image/*"
+                                class="file-input"
+                                id="product-image"
+                                [disabled]="isReadonly || !!selectedImage"
+                        >
+
+                        <div class="file-hint">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span>Click or drag & drop to upload images</span>
+                        </div>
+
+                        <div *ngIf="!hasValidImage()"
+                             class="validation-error">
+                            <small>Product must have exactly one image.</small>
+                        </div>
+
+                    </div>
+
+                    <div class="image-preview-container" *ngIf="existingImageUrl && !imagePreview">
+                        <div class="preview-card">
+                            <a [href]="existingImageUrl" target="_blank">
+                                <img [src]="existingImageUrl" alt="Existing image">
+                            </a>
+
+                            <button
+                                    *ngIf="!isReadonly"
+                                    type="button"
+                                    class="remove-btn"
+                                    (click)="removeImage()">
+                                ×
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="image-preview-container" *ngIf="imagePreview">
+                        <div class="preview-card">
+                            <img [src]="imagePreview" alt="Preview">
+
+                            <button
+                                    *ngIf="!isReadonly"
+                                    type="button"
+                                    class="remove-btn"
+                                    (click)="removeImage()">
+                                ×
+                            </button>
+                        </div>
+                    </div>
+
+                    <div *ngIf="imageError" class="validation-error">
+                        <small>{{ imageError }}</small>
+                    </div>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Factories</label>
+
+                    <div *ngIf="!isReadonly">
+                        <input
+                                type="text"
+                                placeholder="Search and select factories"
+                                [(ngModel)]="factorySearchTerm"
+                                (input)="onFactorySearch($event)"
+                                name="factoriesSearch"
+                                class="full-width-input"
+                        />
+
+                        <ul *ngIf="filteredFactories.length > 0" class="factory-dropdown">
+                            <li *ngFor="let factory of filteredFactories" (click)="addFactory(factory)">
+                                {{ factory.name }} ({{ factory.city }})
+                            </li>
+                        </ul>
+
+                        <div class="selected-tags" *ngIf="selectedFactories.length > 0">
+                        <span *ngFor="let f of selectedFactories; let i = index">
+                            {{ f.name }} ({{ f.city }})
+                            <button type="button" (click)="removeFactory(i)">×</button>
+                        </span>
+                        </div>
+                        <div *ngIf="factoriesTouched && selectedFactories.length === 0" class="validation-error">
+                            <small>Please select at least one factory.</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div *ngIf="isReadonly" class="selected-tags readonly">
+                    <span *ngFor="let f of selectedFactories">
+                        {{ f.name }} ({{ f.city }})
+                    </span>
+                </div>
+
+
+
+                <div class="form-group checkbox">
+                    <input type="checkbox"
+                           name="forSale"
+                           [(ngModel)]="forSale"
+                           [disabled]="isReadonly"
+                           id="forSale" />
+                    <label for="forSale">Available for sale</label>
+                </div>
+
+
+
+                <div class="form-actions">
+                    <button type="button" class="vw-btn secondary" (click)="cancel()">
+                        {{ isReadonly ? 'Back' : 'Cancel' }}
+                    </button>
+                    <button
+                            *ngIf="mode !== 'view'"
+                            type="submit"
+                            class="vw-btn"
+                            [disabled]="!isFormCompletelyValid(f)"
+                            [ngClass]="{'active': isFormCompletelyValid(f)}"
+                    >
+                        {{ mode === 'create' ? 'Create product' : 'Update product' }}
+                    </button>
+
+                    <button
+                            *ngIf="mode === 'view'"
+                            type="button"
+                            class="vw-btn"
+                            (click)="openEdit()"
+                    >
+                        Edit
+                    </button>
+
+                </div>
+
+            </form>
+        </div>
+
+    </div>
+</div>

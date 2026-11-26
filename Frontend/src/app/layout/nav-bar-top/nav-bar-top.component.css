@@ -1,0 +1,86 @@
+.top-header {
+  width: calc(100% - 240px); 
+  height: 60px;
+  background-color: #001E50; 
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 25px;
+  
+  position: fixed;
+  top: 0;
+  left: 240px; 
+  z-index: 1001;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  transition: all 0.3s;
+}
+
+.brand-section h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600; 
+  letter-spacing: 0.5px;
+}
+
+.user-icon {
+  font-size: 32px; 
+  color: #ccc; 
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.user-icon:hover {
+  color: white;
+}
+
+.user-section {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Dropdown container */
+.user-dropdown {
+  position: absolute;
+  top: 48px;
+  right: 0;
+  min-width: 160px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  overflow: hidden;
+  z-index: 2000;
+  border: 1px solid rgba(0,0,0,0.08);
+}
+
+/* Dropdown item */
+.dropdown-item {
+  width: 100%;
+  padding: 12px 14px;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+
+  font-size: 14px;
+  font-weight: 600;
+  color: #001E50;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  transition: 0.2s ease;
+}
+
+.dropdown-item:hover {
+  background: #F5F6F8;
+  color: #00B0F0;
+}
+
+.dropdown-item i {
+  width: 18px;
+  text-align: center;
+  color: #00B0F0;
+}

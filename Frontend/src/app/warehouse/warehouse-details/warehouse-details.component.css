@@ -1,0 +1,134 @@
+/* Glavni kontejner usklađen sa Fleet dizajnom */
+.details-wrapper { 
+    padding: 30px; 
+    background-color: #F5F6F8; 
+    min-height: 100vh; 
+}
+
+/* Header sekcija */
+.header-section { margin-bottom: 25px; }
+
+.back-btn { 
+    background: none; 
+    border: none; 
+    color: #666; 
+    cursor: pointer; 
+    font-size: 14px; 
+    margin-bottom: 10px; 
+    padding: 0; 
+    display: flex; 
+    align-items: center; 
+    gap: 5px; 
+    font-weight: bold;
+}
+
+.back-btn:hover { color: #00B0F0; }
+
+.title-group { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
+.title-group h2 { margin: 0; color: #001E50; font-weight: 300; font-size: 28px; }
+
+.plate-badge-large { 
+    background: #333; 
+    color: white; 
+    padding: 4px 10px; 
+    border-radius: 4px; 
+    font-family: monospace; 
+    font-size: 16px; 
+    letter-spacing: 2px; 
+    border: 2px solid white; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2); 
+}
+
+/* Grid sistemi za raspored kartica */
+.top-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr; 
+    gap: 25px;
+    margin-bottom: 25px;
+    align-items: start; 
+}
+
+.bottom-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 25px;
+    margin-top: 25px;
+    align-items: stretch;
+}
+
+/* Stilovi kartica */
+.info-card, .image-gallery-card, .chart-section {
+    background: white; 
+    border-radius: 8px; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+    padding: 25px;
+}
+
+h3 { 
+    margin-top: 0; 
+    color: #001E50; 
+    border-bottom: 1px solid #eee; 
+    padding-bottom: 15px; 
+    margin-bottom: 20px; 
+    font-size: 18px; 
+    font-weight: 600; 
+}
+
+/* Redovi sa informacijama */
+.info-row { margin-bottom: 15px; border-bottom: 1px solid #f9f9f9; padding-bottom: 10px; }
+.info-row label { display: block; font-size: 11px; color: #888; text-transform: uppercase; font-weight: bold; margin-bottom: 4px; }
+.info-row span { font-size: 15px; color: #333; font-weight: 500; }
+.value-highlight { font-size: 16px !important; color: #001E50 !important; font-weight: bold !important; }
+
+/* Status konekcije (Dot) */
+.connection-status { display: flex; align-items: center; font-weight: 500; font-size: 14px; }
+.dot { height: 8px; width: 8px; background-color: #bbb; border-radius: 50%; display: inline-block; margin-right: 6px; }
+.dot.online { background-color: #28a745; box-shadow: 0 0 4px rgba(40, 167, 69, 0.4); }
+
+/* Dugmići */
+.vw-btn { 
+    background: #001E50; 
+    color: white; 
+    padding: 10px 18px; 
+    border: none; 
+    border-radius: 4px; 
+    cursor: pointer; 
+    width: 100%; 
+    font-size: 13px; 
+    text-transform: uppercase; 
+    font-weight: 600; 
+    transition: background 0.2s; 
+}
+.vw-btn:hover { background: #003380; }
+
+/* Galerija/Carousel */
+.carousel-container { width: 100%; height: 300px; display: flex; justify-content: center; align-items: center; background: #f9f9f9; border-radius: 8px; overflow: hidden; }
+.carousel img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+/* Sektori lista */
+.sector-list { display: flex; flex-direction: column; gap: 10px; }
+.sector-item { 
+    padding: 15px; 
+    border: 1px solid #eee; 
+    border-radius: 6px; 
+    cursor: pointer; 
+    transition: 0.2s; 
+}
+.sector-item:hover { border-color: #00B0F0; background: #f0faff; }
+.sector-item.active { border-left: 5px solid #001E50; background: #f0f4f8; }
+
+.sector-info { display: flex; justify-content: space-between; align-items: center; }
+.temp-val { font-weight: bold; color: #001E50; background: #eef2f7; padding: 2px 8px; border-radius: 4px; }
+
+/* Grafikon sekcija */
+.chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+.filters { display: flex; gap: 5px; align-items: center; }
+.filters button { background: white; border: 1px solid #ddd; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; }
+.filters button.active { background: #001E50; color: white; border-color: #001E50; }
+
+.custom-date { display: flex; align-items: center; gap: 5px; border-left: 1px solid #eee; padding-left: 10px; margin-left: 5px; }
+.custom-date input { padding: 4px; border: 1px solid #ddd; border-radius: 4px; font-size: 12px; width: 120px; }
+.go-btn { background: #28a745 !important; color: white !important; border: none !important; font-weight: bold; }
+
+.chart-wrapper { height: 350px; width: 100%; }
+.full-width { grid-column: 1 / span 2; }

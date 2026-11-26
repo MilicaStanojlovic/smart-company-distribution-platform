@@ -1,0 +1,97 @@
+<div class="factories-container">
+
+    <div class="header-section">
+        <h2>Factories overview</h2>
+        <button
+                class="vw-btn"
+                (click)="createFactory()">
+            + Create new factory
+        </button>
+    </div>
+
+
+    <div class="search-wrapper">
+        <span class="search-icon"></span>
+        <input
+                type="text"
+                placeholder="Search by name..."
+                [(ngModel)]="searchTerm"
+                (input)="onSearchChange($event)"
+                class="search-input"
+        />
+    </div>
+
+
+
+    <div class="table-wrapper">
+        <table class="vw-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>NAME</th>
+                <th>CITY</th>
+                <th>COUNTRY</th>
+                <th>CONNECTIVITY</th>
+                <th>ACTIONS</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr *ngFor="let factory of factories">
+                <td>{{ factory.id }}</td>
+                <td><strong>{{ factory.name }}</strong></td>
+                <td>{{factory.location.city}}</td>
+                <td>{{factory.location.country}}</td>
+                <td>
+                    <div class="connection-status">
+                        <span class="dot" [class.online]="factory.isOnline"></span>
+                        {{ factory.isOnline ? 'Online' : 'Offline' }}
+                    </div>
+                </td>
+
+                <td>
+                    <button class="icon-btn view" (click)="viewDetails(factory.id)" title="View details">
+                        <i class="fas fa-eye"></i>
+                    </button>
+
+                    <button class="icon-btn edit" (click)="editFactory(factory.id)" title="Edit factory">
+                        <i class="fas fa-edit"></i>
+                    </button>
+
+                    <button class="icon-btn delete" (click)="deleteFactory(factory.id, factory.name)" title="Delete factory">
+                        <i class="fas fa-trash"></i>
+                    </button>
+
+                </td>
+            </tr>
+
+            <tr *ngIf="factories.length === 0">
+                <td colspan="6" class="empty-state">No factories found.</td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div class="table-pagination" *ngIf="totalPages > 1">
+            <div class="pagination-wrapper">
+                <button
+                        class="arrow-btn"
+                        (click)="changePage(page - 1)"
+                        [disabled]="page === 0">
+                    &laquo;
+                </button>
+
+                <span class="page-info">
+                    Page {{ page + 1 }} of {{ totalPages }}
+                </span>
+
+                <button
+                        class="arrow-btn"
+                        (click)="changePage(page + 1)"
+                        [disabled]="page + 1 >= totalPages">
+                    &raquo;
+                </button>
+            </div>
+        </div>
+
+    </div>
+</div>

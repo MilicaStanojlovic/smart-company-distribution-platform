@@ -1,0 +1,148 @@
+<div class="products-container" [class.no-padding]="embeddedMode">
+
+    <div class="header-section" *ngIf="!embeddedMode">
+        <h2>Products overview</h2>
+        <button
+            class="vw-btn"
+            (click)="createProduct()">
+            + Create new product
+        </button>
+    </div>
+
+    <div class="filters-section">
+        <div class="dropdown" (click)="$event.stopPropagation()">
+            <button class="dropdown-btn" (click)="toggleDropdown()">
+                <span class="label">Category</span>
+                <span *ngIf="selectedCategories.length > 0" class="count">({{ selectedCategories.length }})</span>
+                <span class="caret" [class.open]="dropdownOpen"></span>
+            </button>
+
+            <div class="dropdown-menu" *ngIf="dropdownOpen">
+                <div class="dropdown-search">
+                    <input
+                            type="text"
+                            placeholder="Filter categories..."
+                            [(ngModel)]="categoryFilter"
+                            (input)="onCategoryFilterChange()" />
+                </div>
+
+                <ul class="options-list">
+                    <li *ngFor="let cat of filteredCategories">
+                        <label class="option">
+                            <input
+                                    type="checkbox"
+                                    [checked]="isSelected(cat)"
+                                    (change)="toggleOption(cat, $event)"
+                            />
+                            <span class="opt-title">{{ cat | titlecase }}</span>
+                        </label>
+                    </li>
+
+                    <li
+                        *ngIf="filteredCategories.length === 0"
+                        class="empty-state">
+                        No categories found
+                    </li>
+                </ul>
+
+                <div class="dropdown-actions">
+                    <button class="action" (click)="clearCategories()">Clear</button>
+                    <button class="action primary" (click)="applyAndClose()">Apply</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="search-wrapper">
+            <span class="search-icon"></span>
+            <input
+                    type="text"
+                    placeholder="Search by name..."
+                    [(ngModel)]="searchTerm"
+                    (input)="onSearchInput($event)"
+                    class="search-input"
+            />
+        </div>
+    </div>
+
+
+    <div class="table-wrapper">
+        <table class="vw-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>NAME</th>
+                <th>PRICE</th>
+                <th>FOR SALE</th>
+                <th>CATEGORY</th>
+                <th *ngIf="embeddedMode">TOTAL PRODUCED</th>
+                <th *ngIf="!embeddedMode">ACTIONS</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr *ngFor="let product of products"
+                (click)="onRowClick(product)"
+                [class.clickable]="embeddedMode"
+                [class.selected-row]="embeddedMode && selectedProductId === product.id">
+                <td>{{ product.id }}</td>
+                <td><strong>{{ product.name }}</strong></td>
+                <td>{{ product.price | currency:'EUR' }}</td>
+
+                <td>
+                    <span
+                            class="status-badge"
+                            [ngClass]="product.forSale ? 'for-sale' : 'not-for-sale'">
+                            {{ product.forSale ? 'For Sale' : 'Not for Sale' }}
+                    </span>
+                </td>
+                <td>{{product.category}}</td>
+                <td *ngIf="embeddedMode">
+                    <strong>{{ (product.totalProduced || 0) | number }}</strong>
+                </td>
+
+                <td *ngIf="!embeddedMode">
+                    <button class="icon-btn view" (click)="viewDetails(product.id)" title="View details">
+                        <i class="fas fa-eye"></i>
+                    </button>
+
+                    <button class="icon-btn edit" (click)="editProduct(product.id)" title="Edit product">
+                        <i class="fas fa-edit"></i>
+                    </button>
+
+                    <button class="icon-btn delete" (click)="deleteProduct(product.id, product.name)" title="Delete product">
+                        <i class="fas fa-trash"></i>
+                    </button>
+
+                </td>
+            </tr>
+
+            <tr *ngIf="products.length === 0">
+                <td colspan="6" class="empty-state">No products found.</td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div class="table-pagination" *ngIf="totalPages > 1">
+            <div class="pagination-wrapper">
+                <button
+                        class="arrow-btn"
+                        (click)="changePage(page - 1)"
+                        [disabled]="page === 0">
+                    &laquo;
+                </button>
+
+                <span class="page-info">
+                    Page {{ page + 1 }} of {{ totalPages }}
+                </span>
+
+                <button
+                    class="arrow-btn"
+                    (click)="changePage(page + 1)"
+                    [disabled]="page + 1 >= totalPages">
+                    &raquo;
+                </button>
+            </div>
+        </div>
+
+    </div>
+</div>

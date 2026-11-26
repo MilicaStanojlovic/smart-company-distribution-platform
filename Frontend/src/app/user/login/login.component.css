@@ -1,0 +1,220 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+/* Auth layout preko celog ekrana (bez top razmaka) */
+.auth-page {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  width: 100%;
+  height: 100dvh;         /* bolje od 100vh na browserima */
+  background: var(--bg-color);
+  overflow: hidden;       /* nema spoljnog skrola */
+}
+
+/* LEVO */
+.auth-left {
+  flex: 1;
+  background: url('/images/sf.png') center / cover no-repeat;
+  position: relative;
+  min-height: 100%;
+}
+
+.auth-left::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 30, 80, 0.55),
+    rgba(0, 30, 80, 0.35)
+  );
+}
+
+.brand {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding: 24px;
+}
+
+.logo-img {
+  width: 120px;
+  margin-bottom: 18px;
+}
+
+.title {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.4px;
+}
+
+/* DESNO */
+.auth-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  padding: 24px;          /* da ne lepi uz ivice */
+  overflow: hidden;       /* nema skrola na sekciji */
+}
+
+/* Kartica mora da stane u viewport */
+.card {
+  width: 100%;
+  max-width: 560px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.12);
+
+  /* ključ da nema “bežanja” i skrola stranice */
+  max-height: calc(100dvh - 48px);
+  overflow: auto;
+
+  /* responsive padding */
+  padding: clamp(22px, 4vw, 48px);
+}
+
+.card h2 {
+  margin: 0 0 24px;
+  text-align: center;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--vw-primary);
+}
+
+.form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.two-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+label {
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 4px;
+  display: block;
+}
+
+input {
+  width: 100%;
+  height: 50px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 16px;
+  background: #fff;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--vw-accent);
+  box-shadow: 0 0 0 3px rgba(0,176,240,0.14);
+}
+
+input[type="file"] {
+  padding: 10px;
+  height: auto;
+  background: #f9fafb;
+}
+
+.primary {
+  margin-top: 6px;
+  height: 54px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(90deg, var(--vw-primary), #003a8f);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.links.center {
+  margin-top: 8px;
+  justify-content: center;
+  display: flex;
+  font-size: 14px;
+}
+
+.links a {
+  color: var(--vw-accent);
+  text-decoration: none;
+}
+
+.error {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #b00020;
+}
+
+.success {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #137333;
+}
+
+.password-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-field input {
+  width: 100%;
+  padding-right: 70px;
+}
+
+.toggle {
+  position: absolute;
+  right: 14px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  background: transparent;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--vw-accent);
+  cursor: pointer;
+}
+
+/* MOBILE: stack (levo gore ili sakrij levo) */
+@media (max-width: 900px) {
+  .auth-page {
+    flex-direction: column;
+  }
+
+  .auth-left {
+    flex: none;
+    height: 34vh;
+    min-height: 220px;
+  }
+
+  .auth-right {
+    flex: 1;
+    padding: 16px;
+  }
+
+  .two-cols {
+    grid-template-columns: 1fr;
+  }
+}

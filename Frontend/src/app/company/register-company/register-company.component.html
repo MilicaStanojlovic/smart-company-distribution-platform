@@ -1,0 +1,138 @@
+<div class="registration-wrapper">
+  <div class="vw-card">
+
+    <div class="card-header">
+      <h2>Company Registration</h2>
+      <p>Become part of the Volkswagen logistics network</p>
+    </div>
+
+    <div class="card-body">
+      <form #f="ngForm" (ngSubmit)="onSubmit()">
+
+        <div class="form-grid">
+          <div class="left-column">
+
+            <div class="form-group">
+              <label>Company Name</label>
+              <input 
+                type="text" 
+                [(ngModel)]="name" 
+                name="name" 
+                required 
+                minlength="3"
+                placeholder="e.g. TransLogistik Ltd."
+                #nameField="ngModel" 
+              >
+              <div *ngIf="nameField.invalid && (nameField.dirty || nameField.touched || submitted)" class="validation-error">
+                <small *ngIf="nameField.errors?.['required']">Company Name is required.</small>
+                <small *ngIf="nameField.errors?.['minlength']">Name must be at least 3 characters long.</small>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Location (City)</label>
+              <select 
+                [(ngModel)]="selectedLocationId" 
+                name="location" 
+                (change)="onLocationChange()" 
+                required
+                #locationField="ngModel"
+              >
+                <option [ngValue]="null" disabled>Select a location...</option>
+                <option *ngFor="let loc of locations" [ngValue]="loc.id">
+                  {{ loc.country }} - {{ loc.city }}
+                </option>
+              </select>
+              
+              <div *ngIf="locationField.invalid && (locationField.dirty || locationField.touched || submitted)" class="validation-error">
+                <small *ngIf="locationField.errors?.['required']">Location is required.</small>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Street and Number (Main HQ)</label>
+              <input 
+                type="text" 
+                [(ngModel)]="address" 
+                name="address" 
+                required 
+                minlength="5"
+                placeholder="Main Street 12"
+                #addressField="ngModel"
+              >
+              <div *ngIf="addressField.invalid && (addressField.dirty || addressField.touched || submitted)" class="validation-error">
+                <small *ngIf="addressField.errors?.['required']">Address is required.</small>
+                <small *ngIf="addressField.errors?.['minlength']">Address seems too short.</small>
+              </div>
+            </div>
+
+<div class="form-group file-group">
+              <label>Facility Images (Min 1)</label>
+              <input 
+                type="file" 
+                (change)="onImagesSelected($event)" 
+                multiple 
+                accept="image/*"
+                id="file-images"
+                class="file-input"
+              >
+              <div *ngIf="submitted && selectedImages.length === 0" class="validation-error">
+                <small>At least one image is required.</small>
+              </div>
+
+              <div class="selected-files-list" *ngIf="selectedImages.length > 0">
+                <p>Selected images:</p>
+                <ul>
+                  <li *ngFor="let file of selectedImages; let i = index">
+                    <i class="fas fa-image"></i> {{ file.name }} 
+                    <span class="remove-file" (click)="removeImage(i)">×</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="form-group file-group">
+              <label>Documentation (PDF) (Min 1)</label>
+              <input 
+                type="file" 
+                (change)="onDocsSelected($event)" 
+                multiple 
+                accept="application/pdf"
+                class="file-input"
+              >
+              
+              <div *ngIf="submitted && selectedDocs.length === 0" class="validation-error">
+                <small>Proof of ownership (PDF) is required.</small>
+              </div>
+
+              <div class="selected-files-list" *ngIf="selectedDocs.length > 0">
+                <p>Selected documents:</p>
+                <ul>
+                  <li *ngFor="let file of selectedDocs; let i = index">
+                    <i class="fas fa-file-pdf"></i> {{ file.name }}
+                    <span class="remove-file" (click)="removeDoc(i)">×</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="right-column">
+            <label>Select exact locations on the map:</label>
+            <div id="map"></div>
+
+            <div class="coordinates-info" *ngIf="selectedLocationId">
+              <small>Selected city ID: {{ selectedLocationId }}</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="vw-btn">Submit Request</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

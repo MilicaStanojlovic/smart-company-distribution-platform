@@ -1,0 +1,15 @@
+<div class="app-layout">
+
+  <app-nav-bar *ngIf="showSidebar"></app-nav-bar>
+
+  <div class="right-content-wrapper" [ngClass]="{'full-width': !showSidebar}">
+    
+    <app-nav-bar-top *ngIf="showSidebar"></app-nav-bar-top>
+
+    <div class="content-area" [ngClass]="{ 'no-shell': !showSidebar }">
+      <router-outlet></router-outlet>
+    </div>
+
+  </div>
+
+</div>

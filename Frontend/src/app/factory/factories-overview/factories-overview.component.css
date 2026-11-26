@@ -1,0 +1,267 @@
+.factories-container {
+    padding: 30px;
+    background-color: #F5F6F8;
+    min-height: 100vh;
+}
+
+.header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-section h2 {
+    color: var(--vw-primary);
+    margin-bottom: 20px;
+    font-weight: 300;
+    font-size: 28px;
+}
+
+.vw-btn {
+    background-color: var(--vw-primary);
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.vw-btn:hover { background-color: #003380; }
+
+.table-wrapper {
+    background: white;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    overflow: hidden;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.vw-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.vw-table th {
+    text-align: left;
+    padding: 12px 15px;
+    background-color: #f8f9fa;
+    color: var(--vw-primary);
+    font-size: 14px;
+    border-bottom: 2px solid #eee;
+}
+
+.vw-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+    color: #333;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 30px;
+    color: #888;
+    font-style: italic;
+}
+
+.vw-btn-small {
+    background-color: var(--vw-primary);
+    color: white;
+    border: none;
+    padding: 8px;
+    min-width: 100px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.vw-btn-small.secondary {
+    background-color: #fff;
+    border: 1px solid var(--vw-primary);
+    color: var(--vw-primary);
+}
+
+.vw-btn-small:hover {
+    opacity: 0.9;
+}
+
+.label {
+    color: var(--vw-primary);
+    font-weight: 500;
+}
+
+.action {
+    padding:6px 10px;
+    border-radius:6px;
+    border:1px solid #d0d7de;
+    background:#fff;
+    cursor:pointer;
+}
+
+.action.primary {
+    background:var(--vw-primary);
+    color:#fff;
+    border-color:transparent;
+}
+
+.search-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #d0d7de;
+    background: #fff;
+    flex: 1;
+    min-width: 0;
+}
+
+.search-input {
+    border: none;
+    outline: none;
+    font-size: 14px;
+    width: 100%;
+    color: var(--vw-primary);
+}
+
+.search-input::placeholder {
+    color: #8a94a6;
+}
+
+.search-icon {
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--vw-primary);
+    border-radius: 50%;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.search-icon::after {
+    content: '';
+    position: absolute;
+    width: 7px;
+    height: 2px;
+    background-color: var(--vw-primary);
+    bottom: -4px;
+    right: -5px;
+    transform: rotate(45deg);
+    border-radius: 2px;
+}
+
+.vw-btn-small.danger {
+    background-color: var(--vw-primary);
+    color: #fff;
+    border: none;
+}
+
+.vw-btn-small.danger:hover {
+    opacity: 0.9;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 6px;
+    margin-right: 8px;
+    transition: transform 0.2s, color 0.2s;
+}
+
+.icon-btn:hover {
+    transform: scale(1.2);
+}
+
+.icon-btn.view {
+    color: #001E50;
+}
+.icon-btn.view:hover {
+    color: #000;
+}
+
+.icon-btn.edit {
+    color: #00B0F0;
+}
+.icon-btn.edit:hover {
+    color: #007CB2;
+}
+
+.icon-btn.delete {
+    color: #dc3545;
+    margin-right: 0;
+}
+.icon-btn.delete:hover {
+    color: #a71d2a;
+}
+
+
+.table-pagination {
+    margin-top: 20px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.pagination-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--vw-primary);
+}
+
+
+.arrow-btn {
+    background: transparent;
+    border: none;
+    color: var(--vw-primary);
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 0 6px;
+    line-height: 1;
+}
+
+.arrow-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.arrow-btn:hover:not(:disabled) {
+    color: var(--vw-accent);
+}
+
+.pagination-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--vw-primary);
+}
+
+.page-info {
+    font-weight: 500;
+}
+
+.connection-status {
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+    color: #555;
+}
+
+.dot {
+    height: 10px;
+    width: 10px;
+    background-color: #bbb;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+}
+
+.dot.online {
+    background-color: #28a745;
+    box-shadow: 0 0 6px rgba(40, 167, 69, 0.6);
+}

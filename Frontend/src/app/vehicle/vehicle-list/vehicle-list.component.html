@@ -1,0 +1,99 @@
+<div class="vehicle-container">
+  
+  <div class="header-bar">
+    <h2>Fleet Management</h2>
+    <button class="vw-btn" routerLink="/add-vehicle">+ Add New Vehicle</button>
+  </div>
+
+  <div class="search-bar">
+    <i class="fas fa-search"></i>
+    <input 
+      type="text" 
+      placeholder="Search by Plate, Make or Model..." 
+      [(ngModel)]="searchQuery" 
+      (keyup.enter)="onSearch()"
+    >
+    <button class="vw-btn-secondary" (click)="onSearch()">Search</button>
+    <button class="vw-btn-text" (click)="clearSearch()" *ngIf="searchQuery">Clear</button>
+  </div>
+
+  <div class="table-wrapper">
+    <table class="vw-table">
+      <thead>
+        <tr>
+          <th>Image</th>
+          <th>Make & Model</th>
+          <th>License Plate</th>
+          <th>Status</th> <th>Connectivity</th> <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let v of vehicles">
+          <td>
+            <img [src]="getThumbnail(v)" class="vehicle-thumb" alt="Vehicle">
+          </td>
+          <td>
+            <strong>{{ v.model.make.name }}</strong> {{ v.model.name }}
+          </td>
+          <td class="plate-cell">
+            <span class="plate-badge">{{ v.licensePlate }}</span>
+          </td>
+          <td>
+            <span class="status-badge" [ngClass]="v.vehicleStatus.toLowerCase()">
+              {{ v.vehicleStatus.replace('_', ' ') }}
+            </span>
+          </td>
+          <td>
+            <div class="connection-status">
+              <span class="dot" [class.online]="v.isOnline"></span>
+              {{ v.isOnline ? 'Online' : 'Offline' }}
+            </div>
+          </td>
+          <td>
+            <button class="icon-btn view" [routerLink]="['/vehicle-details', v.id]" title="View Details">
+              <i class="fas fa-eye"></i>
+            </button>
+
+            <button class="icon-btn edit" [routerLink]="['/edit-vehicle', v.id]" title="Edit Vehicle">
+              <i class="fas fa-edit"></i>
+            </button>
+            
+            <button class="icon-btn delete" (click)="deleteVehicle(v.id)" title="Delete Vehicle">
+              <i class="fas fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+  <div class="pagination-container" *ngIf="totalElements > 0">
+      <div class="pagination-info">
+        Showing {{ currentPage * pageSize + 1 }} to 
+        {{ Math.min((currentPage + 1) * pageSize, totalElements) }} 
+        of {{ totalElements }} companies
+      </div>
+      
+      <div class="page-size-selector">
+        <label for="pageSize">Items per page: </label>
+        <select id="pageSize" (change)="onPageSizeChange($event)" [value]="pageSize">
+          <option value="5">5</option>
+          <option value="10">10</option>
+          <option value="20">20</option>
+          <option value="50">50</option>
+        </select>
+      </div>
+
+      <div class="pagination-controls">
+        <button class="page-btn" [disabled]="currentPage === 0" (click)="onPageChange(currentPage - 1)">
+          <i class="fas fa-chevron-left"></i> Previous
+        </button>
+        
+        <span class="page-number">Page {{ currentPage + 1 }} of {{ totalPages }}</span>
+
+        <button class="page-btn" [disabled]="currentPage >= totalPages - 1" (click)="onPageChange(currentPage + 1)">
+          Next <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

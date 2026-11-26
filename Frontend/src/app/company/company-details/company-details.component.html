@@ -1,0 +1,88 @@
+<div class="detail-container" *ngIf="company">
+  
+    <div class="header-actions">
+      <button class="back-btn" (click)="goBack()" type="button"><b>←</b> Back</button>
+      <h2>Registration Request #{{ company.id }}</h2>
+    </div>
+    
+    <div class="content-grid">
+      
+      <div class="info-card">
+        <h3>Company Information</h3>
+        
+        <div class="field-row">
+          <label>Company Name:</label>
+          <span>{{ company.name }}</span>
+        </div>
+  
+        <div class="field-row">
+          <label>HQ Address:</label>
+          <span>{{ company.address }}</span>
+        </div>
+  
+        <div class="field-row">
+          <label>Main Location:</label>
+          <span>{{ company.city }}, {{ company.country }}</span>
+        </div>
+  
+        <div class="field-row">
+          <label>Owner ID:</label>
+          <span>{{ company.ownerId }}</span>
+        </div>
+  
+        <div class="field-row">
+          <label>Status:</label>
+          <span class="status-badge" [ngClass]="company.status.toLowerCase()">
+            {{ company.status }}
+          </span>
+        </div>
+
+        <div class="field-row rejection-info" *ngIf="company.status === 'DECLINED' && company.rejectionReason">
+            <label style="color: #d9534f;">Rejection Reason:</label>
+            <span style="color: #d9534f; font-weight: bold;">{{ company.rejectionReason }}</span>
+        </div>
+  
+        <div class="files-section">
+          <h4>Images</h4>
+          <div class="gallery">
+            <a *ngFor="let img of imageUrls" [href]="img" target="_blank">
+              <img [src]="img" class="thumb">
+            </a>
+            <span *ngIf="imageUrls.length === 0" class="no-data">No images provided.</span>
+          </div>
+  
+          <h4>Documents</h4>
+          <div class="doc-list">
+            <div *ngFor="let doc of docUrls; let i = index">
+              <a [href]="doc" target="_blank" class="doc-link">
+                <i class="fas fa-file-pdf"></i> Document {{ i + 1 }}
+              </a>
+            </div>
+            <span *ngIf="docUrls.length === 0" class="no-data">No documents provided.</span>
+          </div>
+        </div>
+      </div>
+  
+      <div class="map-card">
+        <h3>Operating Locations</h3>
+        <div id="detailMap"></div>
+      </div>
+    </div>
+  
+    <div class="action-bar" *ngIf="isManager && company.status === 'PENDING'">
+      <button class="vw-btn approve-btn" (click)="approve()">Approve Request</button>
+      <button class="vw-btn decline-btn" (click)="toggleReject()">Decline Request</button>
+    </div>
+  
+    <div class="rejection-panel" *ngIf="isManager && isRejecting">
+      <h3>Reason for Rejection</h3>
+      <p>Please enter the reason why this request is being declined. This will be sent to the user.</p>
+      <textarea [(ngModel)]="rejectionReason" rows="4" placeholder="e.g. Invalid document proof provided..."></textarea>
+      
+      <div class="rejection-actions">
+        <button class="vw-btn-secondary" (click)="toggleReject()">Cancel</button>
+        <button class="vw-btn-danger" (click)="confirmReject()">Confirm Rejection</button>
+      </div>
+    </div>
+  
+  </div>

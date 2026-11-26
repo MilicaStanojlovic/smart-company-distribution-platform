@@ -1,0 +1,82 @@
+<div class="container">
+  <div class="header">
+    <h2>My Companies</h2>
+    <button class="vw-btn" [routerLink]="['/register-company']">+ Register New Company</button>
+  </div>
+
+  <div class="cards-grid">
+    
+    <div class="company-card" *ngFor="let company of companies" [ngClass]="company.status.toLowerCase()">
+      
+      <div class="status-badge" [ngClass]="company.status.toLowerCase()">
+        {{ company.status }}
+      </div>
+
+      <div class="card-image">
+        <img *ngIf="company.thumbnail" [src]="company.thumbnail" alt="Company Image">
+        <div *ngIf="!company.thumbnail" class="placeholder-img">
+          <i class="fas fa-building"></i>
+        </div>
+      </div>
+
+      <div class="card-content">
+        <h3>{{ company.name }}</h3>
+        
+        <div class="info-row">
+          <i class="fas fa-map-marker-alt"></i>
+          <span>{{ company.city }}, {{ company.country }}</span>
+        </div>
+
+        <div class="info-row">
+          <i class="fas fa-envelope"></i>
+          <span>{{ company.address }}</span>
+        </div>
+
+        <div class="rejection-reason" *ngIf="company.status === 'DECLINED'">
+          <strong>Reason:</strong> {{ company.rejectionReason | slice:0:50 }}...
+        </div>
+      </div>
+
+      <div class="card-actions">
+        <button class="details-link" (click)="openDetails(company.id)">View Details →</button>
+      </div>
+
+    </div>
+
+    <div class="empty-state" *ngIf="companies.length === 0">
+      <i class="fas fa-folder-open"></i>
+      <p>You haven't registered any companies yet.</p>
+    </div>
+
+  </div>
+
+  <div class="pagination-container" *ngIf="totalElements > 0">
+    <div class="pagination-info">
+      Showing {{ currentPage * pageSize + 1 }} to 
+      {{ Math.min((currentPage + 1) * pageSize, totalElements) }} 
+      of {{ totalElements }} companies
+    </div>
+    
+    <div class="page-size-selector">
+      <label for="pageSize">Items per page: </label>
+      <select id="pageSize" (change)="onPageSizeChange($event)" [value]="pageSize">
+        <option value="5">5</option>
+        <option value="10">10</option>
+        <option value="20">20</option>
+        <option value="50">50</option>
+      </select>
+    </div>
+
+    <div class="pagination-controls">
+      <button class="page-btn" [disabled]="currentPage === 0" (click)="onPageChange(currentPage - 1)">
+        <i class="fas fa-chevron-left"></i> Previous
+      </button>
+      
+      <span class="page-number">Page {{ currentPage + 1 }} of {{ totalPages }}</span>
+
+      <button class="page-btn" [disabled]="currentPage >= totalPages - 1" (click)="onPageChange(currentPage + 1)">
+        Next <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+  </div>
+</div>

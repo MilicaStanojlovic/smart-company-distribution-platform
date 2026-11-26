@@ -1,0 +1,21 @@
+.idea/
+uploads/
+Backend/uploads/
+Frontend/node_modules/
+node_modules/
+package-lock.json
+
+# Ignore the Supermanager password file
+Backend/admin-password.txt
+
+minio_data/
+data_bulk/
+
+Locust/venv/
+.venv/
+venv/
+ENV/
+
+# Lokalne tajne
+.env
+!.env.example

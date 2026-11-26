@@ -1,0 +1,21 @@
+
+[
+{
+"warehouse_id": 15,
+"name": "WH-VW-00015",
+"sectors": [
+{ "id": 16, "name": "Chemical & Paint Lab", "target_temp": 28.0 },
+{ "id": 17, "name": "Smart Electronics Bay", "target_temp": 6.0 },
+{ "id": 18, "name": "Battery Cell Hub", "target_temp": 17.5 }
+]
+},
+{
+"warehouse_id": 16,
+"name": "WH-VW-00016",
+"sectors": [
+  { "id": 19, "name": "Smart Electronics Bay", "target_temp": 10.0 },
+  { "id": 20, "name": "Chemical & Paint Lab", "target_temp": 22.0 },
+  { "id": 21, "name": "Chemical & Paint Lab", "target_temp": 7.0 }
+]
+}
+]

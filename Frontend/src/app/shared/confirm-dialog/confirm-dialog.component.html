@@ -1,0 +1,10 @@
+<h2 mat-dialog-title>Confirm deletion</h2>
+
+<mat-dialog-content>
+    Are you sure you want to delete <b>{{ data.name }}</b>?
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <button mat-button (click)="onCancel()">No</button>
+    <button mat-raised-button color="warn" (click)="onConfirm()">Yes</button>
+</mat-dialog-actions>

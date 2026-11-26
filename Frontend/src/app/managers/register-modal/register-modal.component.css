@@ -1,0 +1,51 @@
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+}
+
+
+.modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    width: 50%;
+    max-width: 90%;
+    border-radius: 12px;
+    z-index: 1001;
+    padding: 1.5rem;
+}
+
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+
+.close-btn {
+    background: transparent;
+    border: none;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--vw-primary);
+    padding: 0;
+    align-self: flex-start;
+    margin-top: -2px;
+}
+
+.close-btn:hover {
+    color: var(--vw-accent);
+}
+
+
+.modal-header h3 {
+    margin: 0;
+}
